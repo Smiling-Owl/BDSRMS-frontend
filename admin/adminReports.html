@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incident Reports - Admin</title>
+  <link rel="stylesheet" href="adminReports.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script src="adminCommon.js"></script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <img src="/assets/seal.png" alt="AdZU Seal" class="nav-logo">
+        <div class="brand-text">
+          <h1>Disaster Report System</h1>
+          <p>Admin Dashboard</p>
+        </div>
+      </div>
+      
+      <div class="nav-menu" id="navMenu">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="adminReports.html" class="nav-link active">All Incidents</a>
+        <a href="adminUserApprovals.html" class="nav-link">User Approvals</a>
+        <a href="adminSummary.html" class="nav-link">Analytics</a>
+      </div>
+    
+      <div class="nav-actions">
+        <div class="user-info" id="userInfo">
+          <i class="fas fa-user-circle"></i>
+          <span id="userName">Admin User</span>
+        </div>
+        <button class="signout-btn" id="signOutBtn" onclick="signOut()">
+          <i class="fas fa-sign-out-alt"></i>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <!-- Main content area -->
+    <main class="reports-main">
+      <div class="reports-header">
+        <h2>Incident Reports</h2>
+        <p class="subtitle">Overview of all pending and verified incidents.</p>
+      </div>
+
+      <!-- Filter tabs and search -->
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="pending">Pending (<span id="pending-count">12</span>)</button>
+          <button class="filter-tab" data-filter="verified">Verified (<span id="verified-count">88</span>)</button>
+        </div>
+        <div class="search-sort">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search by ID, keyword..." id="searchInput">
+          </div>
+          <div class="sort-box">
+            <label>Sort by:</label>
+            <select id="sortSelect">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="severity">Severity</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reports Table -->
+      <div class="table-container">
+        <table class="reports-table">
+          <thead>
+            <tr>
+              <th>
+                <input type="checkbox" id="selectAll">
+              </th>
+              <th>REPORT ID</th>
+              <th>INCIDENT</th>
+              <th>DATE REPORTED</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="reports-tbody">
+            <!-- Pending Reports -->
+            <tr class="report-row" data-status="pending">
+              <td><input type="checkbox"></td>
+              <td class="report-id">INC-2023-0881</td>
+              <td class="incident-info">
+                <div class="incident-title">Network Outage in Building C</div>
+                <div class="incident-location">📍 Barangay Center, Manila</div>
+              </td>
+              <td class="report-date">2023-10-26 10:45 AM</td>
+              <td><span class="status-badge pending">⚫ Pending</span></td>
+              <td class="actions">
+                <button class="action-btn verify-btn" title="Verify">
+                  <i class="fas fa-check"></i>
+                </button>
+                <button class="action-btn dismiss-btn" title="Dismiss">
+                  <i class="fas fa-times"></i>
+                </button>
+                <a href="adminReportDetails.html" class="action-btn view-btn" title="View Details">
+                  <i class="fas fa-eye"></i>
+                </a>
+              </td>
+            </tr>
+            <tr class="report-row" data-status="pending">
+              <td><input type="checkbox"></td>
+              <td class="report-id">INC-2023-0880</td>
+              <td class="incident-info">
+                <div class="incident-title">Login service unavailable</div>
+                <div class="incident-location">📍 Tech Center, Quezon City</div>
+              </td>
+              <td class="report-date">2023-10-26 09:15 AM</td>
+              <td><span class="status-badge under-review">⚫ Under Review</span></td>
+              <td class="actions">
+                <button class="action-btn verify-btn" title="Verify">
+                  <i class="fas fa-check"></i>
+                </button>
+                <button class="action-btn dismiss-btn" title="Dismiss">
+                  <i class="fas fa-times"></i>
+                </button>
+                <a href="adminReportDetails.html" class="action-btn view-btn" title="View Details">
+                  <i class="fas fa-eye"></i>
+                </a>
+              </td>
+            </tr>
+            <tr class="report-row" data-status="pending">
+              <td><input type="checkbox"></td>
+              <td class="report-id">INC-2023-0879</td>
+              <td class="incident-info">
+                <div class="incident-title">Printer malfunction on 3rd floor</div>
+                <div class="incident-location">📍 Office Building, Makati</div>
+              </td>
+              <td class="report-date">2023-10-25 03:22 PM</td>
+              <td><span class="status-badge pending">⚫ Pending</span></td>
+              <td class="actions">
+                <button class="action-btn verify-btn" title="Verify">
+                  <i class="fas fa-check"></i>
+                </button>
+                <button class="action-btn dismiss-btn" title="Dismiss">
+                  <i class="fas fa-times"></i>
+                </button>
+                <a href="adminReportDetails.html" class="action-btn view-btn" title="View Details">
+                  <i class="fas fa-eye"></i>
+                </a>
+              </td>
+            </tr>
+            <!-- Verified Reports -->
+            <tr class="report-row" data-status="verified">
+              <td><input type="checkbox"></td>
+              <td class="report-id">INC-2023-0878</td>
+              <td class="incident-info">
+                <div class="incident-title">Slow database performance</div>
+                <div class="incident-location">📍 Data Center, Pasig</div>
+              </td>
+              <td class="report-date">2023-10-25 11:00 AM</td>
+              <td><span class="status-badge resolved">⚫ Resolved</span></td>
+              <td class="actions">
+                <a href="adminReportDetails.html" class="action-btn view-btn" title="View Details">
+                  <i class="fas fa-eye"></i>
+                </a>
+              </td>
+            </tr>
+            <tr class="report-row" data-status="verified">
+              <td><input type="checkbox"></td>
+              <td class="report-id">INC-2023-0877</td>
+              <td class="incident-info">
+                <div class="incident-title">Email sync issue</div>
+                <div class="incident-location">📍 Corporate Office, BGC</div>
+              </td>
+              <td class="report-date">2023-10-24 05:00 PM</td>
+              <td><span class="status-badge pending">⚫ Pending</span></td>
+              <td class="actions">
+                <button class="action-btn verify-btn" title="Verify">
+                  <i class="fas fa-check"></i>
+                </button>
+                <button class="action-btn dismiss-btn" title="Dismiss">
+                  <i class="fas fa-times"></i>
+                </button>
+                <a href="adminReportDetails.html" class="action-btn view-btn" title="View Details">
+                  <i class="fas fa-eye"></i>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <div class="pagination-info">
+          Showing <strong>1-5</strong> of <strong>100</strong>
+        </div>
+        <div class="pagination-controls">
+          <button class="page-btn" disabled>Previous</button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">Next</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="adminReports.js"></script>
+</body>
+</html>

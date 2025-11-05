@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Report History</title>
+  <link rel="stylesheet" href="userReportHistory.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <img src="/assets/seal.png" alt="AdZU Seal" class="nav-logo">
+        <div class="brand-text">
+          <h1>Disaster Report System</h1>
+          <p>Ateneo de Zamboanga University</p>
+        </div>
+      </div>
+      
+      <div class="nav-menu" id="navMenu">
+        <a href="landingPage.html" class="nav-link">Home</a>
+        <a href="report.html" class="nav-link">Report</a>
+      </div>
+    
+      <div class="nav-actions">
+        <div class="user-info" id="userInfo">
+          <i class="fas fa-user-circle"></i>
+          <span id="userName">Welcome, User</span>
+        </div>
+        <button class="signout-btn" id="signOutBtn" onclick="signOut()">
+          <i class="fas fa-sign-out-alt"></i>
+          Sign Out
+        </button>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav> 
+
+  <div class="main-container">
+    <!-- Main content area -->
+    <main class="reports-main">
+      <div class="reports-header">
+        <h2>My Reports</h2>
+        <p class="subtitle">Overview of your past incident reports</p>
+      </div>
+
+      <!-- Filter tabs and search -->
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="pending">Pending (<span id="pending-count">12</span>)</button>
+          <button class="filter-tab" data-filter="verified">Verified (<span id="verified-count">88</span>)</button>
+        </div>
+        <div class="search-sort">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search by keyword..." id="searchInput">
+          </div>
+          <div class="sort-box">
+            <label>Sort by:</label>
+            <select id="sortSelect">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="title">Title</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-list" id="report-list">
+        <!-- Reports will be dynamically loaded here -->
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <div class="pagination-info">
+          Showing <strong>1-6</strong> of <strong>100</strong>
+        </div>
+        <div class="pagination-controls">
+          <button class="page-btn" disabled>Previous</button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">Next</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="reportDataManager.js"></script>
+  <script src="userReportHistory.js"></script>
+</body>
+</html>
+
+
+
+
+

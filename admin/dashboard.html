@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Disaster Report System</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="adminCommon.js"></script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <img src="/assets/seal.png" alt="AdZU Seal" class="nav-logo">
+        <div class="brand-text">
+          <h1>Disaster Report System</h1>
+          <p>Admin Dashboard</p>
+        </div>
+      </div>
+      
+      <div class="nav-menu" id="navMenu">
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="adminReports.html" class="nav-link">All Incidents</a>
+        <a href="adminUserApprovals.html" class="nav-link">User Approvals</a>
+        <a href="adminSummary.html" class="nav-link">Analytics</a>
+      </div>
+    
+      <div class="nav-actions">
+        <div class="user-info" id="userInfo">
+          <i class="fas fa-user-circle"></i>
+          <span id="userName">Admin User</span>
+        </div>
+        <button class="signout-btn" id="signOutBtn" onclick="signOut()">
+          <i class="fas fa-sign-out-alt"></i>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <h2>Dashboard</h2>
+      <p class="subtitle">Overview of all pending and verified incidents</p>
+    </div>
+    <section class="grid">
+      <div class="card span-2">
+        <h3>Incident Overview</h3>
+        <canvas id="affectedChart" height="120"></canvas>
+      </div>
+      <div class="card">
+        <h4>Vulnerable Groups</h4>
+        <canvas id="vulnerableChart" height="120"></canvas>
+      </div>
+      <div class="card">
+        <h4>Evacuation Centers</h4>
+        <canvas id="evacuationChart" height="120"></canvas>
+      </div>
+      <div class="card">
+        <h4>Timeline Overview</h4>
+        <canvas id="timelineChart" height="120"></canvas>
+      </div>
+      <div class="card">
+        <h4>Damage Assessment</h4>
+        <canvas id="damageChart" height="160"></canvas>
+      </div>
+      <div class="card">
+        <h4>Response Status</h4>
+        <canvas id="responseChart" height="160"></canvas>
+      </div>
+      <div class="card">
+        <h4>Resource Allocation</h4>
+        <canvas id="resourceChart" height="160"></canvas>
+      </div>
+      
+      
+     
+    </section>
+  </main>
+  <script>
+    const barangays = [
+      'Barangay Tumaga',
+      'Barangay Guiwan',
+      'Barangay Pasonanca',
+      'Barangay Putik',
+      'Barangay San Jose Gusu',
+      'Barangay Tugbungan',
+      'Barangay Tetuan'
+    ];
+
+    const affectedIndividuals = [1882, 60, 193, 750, 98, 0, 288];
+    const affectedFamilies = [541, 24, 22, 450, 154, 0, 50];
+
+    const ctx = document.getElementById('affectedChart');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: barangays,
+        datasets: [
+          {
+            label: 'Individuals Affected',
+            data: affectedIndividuals,
+            backgroundColor: 'rgba(30, 64, 175, 0.8)'
+          },
+          {
+            label: 'Families Affected',
+            data: affectedFamilies,
+            backgroundColor: 'rgba(234, 88, 12, 0.8)'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        
+        aspectRatio: 3.5,
+        scales: {
+          x: {
+            ticks: { color: '#111827', maxRotation: 0, autoSkip: false },
+            grid: { display: false }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#111827' },
+            grid: { color: 'rgba(0,0,0,0.05)' }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: { color: '#111827' }
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.formattedValue}`
+            }
+          }
+        }
+      }
+    });
+
+    // Vulnerable Groups Chart (Doughnut)
+    const vulnerableCtx = document.getElementById('vulnerableChart');
+    new Chart(vulnerableCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Minors', 'Seniors', 'Pregnant', 'Lactating Mothers', 'Injured'],
+        datasets: [{
+          data: [81, 75, 13, 64, 0],
+          backgroundColor: [
+            '#3B82F6',
+            '#EF4444',
+            '#F59E0B',
+            '#10B981',
+            '#6B7280'
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#111827', padding: 15 }
+          }
+        }
+      }
+    });
+
+    // Evacuation Centers Chart (Pie)
+    const evacuationCtx = document.getElementById('evacuationChart');
+    new Chart(evacuationCtx, {
+      type: 'pie',
+      data: {
+        labels: ['Tumaga Elementary', 'Pasonanca Center', 'Other Centers'],
+        datasets: [{
+          data: [1882, 103, 1805],
+          backgroundColor: ['#8B5CF6', '#06B6D4', '#F97316']
+        }]
+      },
+      options: {
+        responsive: true,
+       
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#111827', padding: 15 }
+          }
+        }
+      }
+    });
+
+    // Timeline Overview Chart (Line)
+    const timelineCtx = document.getElementById('timelineChart');
+    new Chart(timelineCtx, {
+      type: 'line',
+      data: {
+        labels: ['0140H', '1018H', '1500H'],
+        datasets: [{
+          label: 'Total Individuals',
+          data: [3790, 3790, 3790],
+          borderColor: '#3B82F6',
+          backgroundColor: 'rgba(59, 130, 246, 0.1)',
+          tension: 0.4
+        }, {
+          label: 'Total Families',
+          data: [1207, 1207, 1207],
+          borderColor: '#EF4444',
+          backgroundColor: 'rgba(239, 68, 68, 0.1)',
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        
+        scales: {
+          y: { beginAtZero: true, ticks: { color: '#111827' } },
+          x: { ticks: { color: '#111827' } }
+        },
+        plugins: {
+          legend: { labels: { color: '#111827' } }
+        }
+      }
+    });
+
+    // Damage Assessment Chart (Bar)
+    const damageCtx = document.getElementById('damageChart');
+    new Chart(damageCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Vital Installations', 'Infrastructure', 'Homes', 'Vehicles'],
+        datasets: [{
+          label: 'Damage Count',
+          data: [0, 0, 0, 0],
+          backgroundColor: 'rgba(239, 68, 68, 0.8)'
+        }]
+      },
+      options: {
+        responsive: true,
+       
+        scales: {
+          y: { beginAtZero: true, ticks: { color: '#111827' } },
+          x: { ticks: { color: '#111827' } }
+        },
+        plugins: {
+          legend: { labels: { color: '#111827' } }
+        }
+      }
+    });
+
+    // Response Status Chart (Doughnut)
+    const responseCtx = document.getElementById('responseChart');
+    new Chart(responseCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Evacuated', 'Sheltered', 'Returned', 'Missing'],
+        datasets: [{
+          data: [3790, 3790, 0, 0],
+          backgroundColor: ['#10B981', '#3B82F6', '#F59E0B', '#EF4444']
+        }]
+      },
+      options: {
+        responsive: true,
+        
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#111827', padding: 15 }
+          }
+        }
+      }
+    });
+
+    // Resource Allocation Chart (Bar)
+    const resourceCtx = document.getElementById('resourceChart');
+    new Chart(resourceCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Food', 'Water', 'Medical', 'Transport', 'Shelter'],
+        datasets: [{
+          label: 'Resources Allocated',
+          data: [100, 100, 100, 100, 100],
+          backgroundColor: [
+            '#F59E0B',
+            '#3B82F6',
+            '#10B981',
+            '#8B5CF6',
+            '#EF4444'
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+       
+        scales: {
+          y: { beginAtZero: true, max: 100, ticks: { color: '#111827' } },
+          x: { ticks: { color: '#111827' } }
+        },
+        plugins: {
+          legend: { labels: { color: '#111827' } }
+        }
+      }
+    });
+  </script>
+    
+   
+</body>
+</html>

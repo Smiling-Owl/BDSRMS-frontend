@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Account Approvals - Admin</title>
+  <link rel="stylesheet" href="adminUserApprovals.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script src="adminCommon.js"></script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <img src="/assets/seal.png" alt="AdZU Seal" class="nav-logo">
+        <div class="brand-text">
+          <h1>Disaster Report System</h1>
+          <p>Admin Dashboard</p>
+        </div>
+      </div>
+      
+      <div class="nav-menu" id="navMenu">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="adminReports.html" class="nav-link">All Incidents</a>
+        <a href="adminUserApprovals.html" class="nav-link active">User Approvals</a>
+        <a href="adminSummary.html" class="nav-link">Analytics</a>
+      </div>
+    
+      <div class="nav-actions">
+        <div class="user-info" id="userInfo">
+          <i class="fas fa-user-circle"></i>
+          <span id="userName">Admin User</span>
+        </div>
+        <button class="signout-btn" id="signOutBtn" onclick="signOut()">
+          <i class="fas fa-sign-out-alt"></i>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <!-- Main content area -->
+    <main class="approvals-main">
+      <div class="approvals-header">
+        <h2>User Account Approvals</h2>
+        <p class="subtitle">Review and approve user registration requests</p>
+      </div>
+
+      <!-- Filter tabs and search -->
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="pending">Pending (<span id="pending-count">3</span>)</button>
+          <button class="filter-tab" data-filter="approved">Approved (<span id="approved-count">15</span>)</button>
+          <button class="filter-tab" data-filter="rejected">Rejected (<span id="rejected-count">2</span>)</button>
+        </div>
+        <div class="search-sort">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search by name, email..." id="searchInput">
+          </div>
+          <div class="sort-box">
+            <label>Sort by:</label>
+            <select id="sortSelect">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="name">Name</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Approvals Table -->
+      <div class="table-container">
+        <table class="approvals-table">
+          <thead>
+            <tr>
+              <th>
+                <input type="checkbox" id="selectAll">
+              </th>
+              <th>USER ID</th>
+              <th>USER INFORMATION</th>
+              <th>CONTACT</th>
+              <th>REGISTRATION DATE</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="approvals-tbody">
+            <!-- Pending Requests -->
+            <tr class="approval-row" data-status="pending" data-user-id="USR-2024-001">
+              <td><input type="checkbox"></td>
+              <td class="user-id">USR-2024-001</td>
+              <td class="user-info">
+                <div class="user-name">Juan Dela Cruz</div>
+                <div class="user-email">juan.delacruz@email.com</div>
+              </td>
+              <td class="contact-info">
+                <div>📱 +63 912 345 6789</div>
+                <div>📍 Manila, Philippines</div>
+              </td>
+              <td class="registration-date">2024-01-15 09:30 AM</td>
+              <td><span class="status-badge pending">⚫ Pending</span></td>
+              <td class="actions">
+                <button class="action-btn edit-btn" title="Edit" onclick="openEditModal('USR-2024-001')">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="action-btn approve-btn" title="Approve" onclick="approveUser('USR-2024-001')">
+                  <i class="fas fa-check"></i>
+                </button>
+                <button class="action-btn reject-btn" title="Reject" onclick="rejectUser('USR-2024-001')">
+                  <i class="fas fa-times"></i>
+                </button>
+                <button class="action-btn view-btn" title="View Details" onclick="viewUserDetails('USR-2024-001')">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </td>
+            </tr>
+
+            <tr class="approval-row" data-status="pending" data-user-id="USR-2024-002">
+              <td><input type="checkbox"></td>
+              <td class="user-id">USR-2024-002</td>
+              <td class="user-info">
+                <div class="user-name">Maria Santos</div>
+                <div class="user-email">maria.santos@email.com</div>
+              </td>
+              <td class="contact-info">
+                <div>📱 +63 923 456 7890</div>
+                <div>📍 Quezon City, Philippines</div>
+              </td>
+              <td class="registration-date">2024-01-15 10:15 AM</td>
+              <td><span class="status-badge pending">⚫ Pending</span></td>
+              <td class="actions">
+                <button class="action-btn edit-btn" title="Edit" onclick="openEditModal('USR-2024-002')">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="action-btn approve-btn" title="Approve" onclick="approveUser('USR-2024-002')">
+                  <i class="fas fa-check"></i>
+                </button>
+                <button class="action-btn reject-btn" title="Reject" onclick="rejectUser('USR-2024-002')">
+                  <i class="fas fa-times"></i>
+                </button>
+                <button class="action-btn view-btn" title="View Details" onclick="viewUserDetails('USR-2024-002')">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </td>
+            </tr>
+
+            <tr class="approval-row" data-status="pending" data-user-id="USR-2024-003">
+              <td><input type="checkbox"></td>
+              <td class="user-id">USR-2024-003</td>
+              <td class="user-info">
+                <div class="user-name">Pedro Rodriguez</div>
+                <div class="user-email">pedro.rod@email.com</div>
+              </td>
+              <td class="contact-info">
+                <div>📱 +63 934 567 8901</div>
+                <div>📍 Makati, Philippines</div>
+              </td>
+              <td class="registration-date">2024-01-15 02:45 PM</td>
+              <td><span class="status-badge pending">⚫ Pending</span></td>
+              <td class="actions">
+                <button class="action-btn edit-btn" title="Edit" onclick="openEditModal('USR-2024-003')">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="action-btn approve-btn" title="Approve" onclick="approveUser('USR-2024-003')">
+                  <i class="fas fa-check"></i>
+                </button>
+                <button class="action-btn reject-btn" title="Reject" onclick="rejectUser('USR-2024-003')">
+                  <i class="fas fa-times"></i>
+                </button>
+                <button class="action-btn view-btn" title="View Details" onclick="viewUserDetails('USR-2024-003')">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </td>
+            </tr>
+
+            <!-- Approved Users (hidden by default) -->
+            <tr class="approval-row" data-status="approved" data-user-id="USR-2024-004" style="display: none;">
+              <td><input type="checkbox"></td>
+              <td class="user-id">USR-2024-004</td>
+              <td class="user-info">
+                <div class="user-name">Ana Garcia</div>
+                <div class="user-email">ana.garcia@email.com</div>
+              </td>
+              <td class="contact-info">
+                <div>📱 +63 945 678 9012</div>
+                <div>📍 Taguig, Philippines</div>
+              </td>
+              <td class="registration-date">2024-01-14 11:20 AM</td>
+              <td><span class="status-badge approved">⚫ Approved</span></td>
+              <td class="actions">
+                <button class="action-btn view-btn" title="View Details" onclick="viewUserDetails('USR-2024-004')">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </td>
+            </tr>
+
+            <!-- Rejected Users (hidden by default) -->
+            <tr class="approval-row" data-status="rejected" data-user-id="USR-2024-005" style="display: none;">
+              <td><input type="checkbox"></td>
+              <td class="user-id">USR-2024-005</td>
+              <td class="user-info">
+                <div class="user-name">Test User</div>
+                <div class="user-email">test@test.com</div>
+              </td>
+              <td class="contact-info">
+                <div>📱 +63 900 000 0000</div>
+                <div>📍 Unknown</div>
+              </td>
+              <td class="registration-date">2024-01-13 03:30 PM</td>
+              <td><span class="status-badge rejected">⚫ Rejected</span></td>
+              <td class="actions">
+                <button class="action-btn view-btn" title="View Details" onclick="viewUserDetails('USR-2024-005')">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <div class="pagination-info">
+          Showing <strong>1-5</strong> of <strong>20</strong>
+        </div>
+        <div class="pagination-controls">
+          <button class="page-btn" disabled>Previous</button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">Next</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit User Information</h3>
+        <button class="close-btn" onclick="closeEditModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="editUserForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editName">Full Name</label>
+              <input type="text" id="editName" required>
+            </div>
+            <div class="form-group">
+              <label for="editEmail">Email</label>
+              <input type="email" id="editEmail" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editPhone">Phone Number</label>
+              <input type="tel" id="editPhone" required>
+            </div>
+            <div class="form-group">
+              <label for="editLocation">Location</label>
+              <input type="text" id="editLocation" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+            <button type="submit" class="btn-save">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Details Modal -->
+  <div id="viewModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>User Details</h3>
+        <button class="close-btn" onclick="closeViewModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="details-grid">
+          <div class="detail-item">
+            <label>User ID:</label>
+            <span id="viewUserId">-</span>
+          </div>
+          <div class="detail-item">
+            <label>Full Name:</label>
+            <span id="viewName">-</span>
+          </div>
+          <div class="detail-item">
+            <label>Email:</label>
+            <span id="viewEmail">-</span>
+          </div>
+          <div class="detail-item">
+            <label>Phone Number:</label>
+            <span id="viewPhone">-</span>
+          </div>
+          <div class="detail-item">
+            <label>Location:</label>
+            <span id="viewLocation">-</span>
+          </div>
+          <div class="detail-item">
+            <label>Registration Date:</label>
+            <span id="viewRegDate">-</span>
+          </div>
+          <div class="detail-item">
+            <label>Status:</label>
+            <span id="viewStatus">-</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="adminUserApprovals.js"></script>
+</body>
+</html>

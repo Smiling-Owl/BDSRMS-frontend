@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Registration - Disaster Report System</title>
+  <link rel="stylesheet" href="register.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Background -->
+  <div class="background">
+    <div class="background-overlay"></div>
+  </div>
+
+  <!-- Register Container -->
+  <div class="register-container">
+    <!-- Header -->
+    <div class="register-header">
+      <img src="/assets/seal.png" alt="AdZU Logo" class="logo">
+      <h1>Disaster Report System</h1>
+      <p class="subtitle">Ateneo de Zamboanga University</p>
+    </div>
+
+    <!-- Register Form -->
+    <div class="register-form-container">
+      <div class="form-header">
+        <h2>Create Account</h2>
+        <p>Join our disaster reporting community</p>
+      </div>
+
+      <form class="register-form" id="registerForm">
+        <!-- Personal Information -->
+        <div class="form-section">
+          <h3 class="section-title">Personal Information</h3>
+          
+          <div class="form-row">
+            <div class="form-group half-width">
+              <label for="firstName" class="form-label">First Name <span class="required">*</span></label>
+              <div class="input-group">
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" id="firstName" name="firstName" class="form-input" placeholder="Enter first name" required>
+              </div>
+            </div>
+            
+            <div class="form-group half-width">
+              <label for="lastName" class="form-label">Last Name <span class="required">*</span></label>
+              <div class="input-group">
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Enter last name" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone" class="form-label">Phone Number <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="Enter phone number" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Address Information -->
+        <div class="form-section">
+          <h3 class="section-title">Address Information</h3>
+          
+          <div class="form-group">
+            <label for="barangay" class="form-label">Barangay <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-map-marker-alt input-icon"></i>
+              <select id="barangay" name="barangay" class="form-select" required>
+                <option value="">Select Barangay</option>
+                <option value="Tumaga">Tumaga</option>
+                <option value="Manicahan">Manicahan</option>
+                <option value="San Roque">San Roque</option>
+                <option value="Tetuan">Tetuan</option>
+                <option value="Sta. Maria">Sta. Maria</option>
+                <option value="Pasonanca">Pasonanca</option>
+                <option value="Ayala">Ayala</option>
+                <option value="Mercedes">Mercedes</option>
+                <option value="Zamboanga City Proper">Zamboanga City Proper</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address" class="form-label">Complete Address</label>
+            <div class="input-group">
+              <i class="fas fa-home input-icon"></i>
+              <textarea id="address" name="address" class="form-textarea" placeholder="Enter complete address" rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Security -->
+        <div class="form-section">
+          <h3 class="section-title">Account Security</h3>
+          
+          <div class="form-group">
+            <label for="password" class="form-label">Password <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="password" name="password" class="form-input" placeholder="Create a password" required>
+              <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                <i class="fas fa-eye" id="passwordIcon"></i>
+              </button>
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <span class="strength-text" id="strengthText">Password strength</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm Password <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="Confirm your password" required>
+              <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                <i class="fas fa-eye" id="confirmPasswordIcon"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="form-section">
+          <div class="form-group">
+            <label class="checkbox-container">
+              <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+              <span class="checkmark"></span>
+              I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a> <span class="required">*</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-container">
+              <input type="checkbox" id="newsletter" name="newsletter">
+              <span class="checkmark"></span>
+              Subscribe to disaster alerts and updates
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button type="submit" class="register-btn">
+            <span class="btn-text">Create Account</span>
+            <i class="fas fa-user-plus btn-icon"></i>
+          </button>
+        </div>
+
+        <div class="login-link">
+          <p>Already have an account? <a href="login.html">Sign in here</a></p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="register-footer">
+      <p>&copy; 2024 Ateneo de Zamboanga University. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Help Center</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>Creating your account...</p>
+    </div>
+  </div>
+
+  <script src="register.js"></script>
+</body>
+</html>
+
+

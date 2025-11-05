@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Page</title>
+  <link rel="stylesheet" href="report.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <img src="/assets/seal.png" alt="AdZU Seal" class="nav-logo">
+        <div class="brand-text">
+          <h1>Disaster Report System</h1>
+          <p>Ateneo de Zamboanga University</p>
+        </div>
+      </div>
+      
+      <div class="nav-menu" id="navMenu">
+        <a href="landingPage.html" class="nav-link active">Home</a>
+        <a href="#" class="nav-link">Report</a>
+      </div>
+    
+      <div class="nav-actions">
+        <div class="user-info" id="userInfo">
+          <i class="fas fa-user-circle"></i>
+          <span id="userName">Welcome, User</span>
+        </div>
+        <button class="signout-btn" id="signOutBtn" onclick="signOut()">
+          <i class="fas fa-sign-out-alt"></i>
+          Sign Out
+        </button>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Google Form Style Container -->
+  <div class="form-container">
+    <div class="form-header">
+      <h1>Disaster Report Form</h1>
+      <p class="form-description">Step <span id="currentStep">1</span> of 3</p>
+      
+      <!-- Progress Indicator -->
+      <div class="progress-container">
+        <div class="progress-info">
+          <span class="progress-label">Progress</span>
+          <span class="progress-text"><span id="progressPercent">33</span>%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-steps">
+          <div class="step active" id="step1">
+            <div class="step-number">1</div>
+            <div class="step-label">Reporter Info</div>
+          </div>
+          <div class="step" id="step2">
+            <div class="step-number">2</div>
+            <div class="step-label">Affected Population</div>
+          </div>
+          <div class="step" id="step3">
+            <div class="step-number">3</div>
+            <div class="step-label">Damage Assessment</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form id="reportForm">
+      <!-- Page 1: User Information -->
+      <div class="form-page active" id="page1">
+        <div class="form-section">
+          <h2>Reporter Information</h2>
+          
+          <div class="form-group">
+            <label for="reporter-name" class="form-label">Reporter Name <span class="required">*</span></label>
+            <input type="text" id="reporter-name" name="reporter-name" class="form-input" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-number" class="form-label">Contact Number <span class="required">*</span></label>
+            <input type="tel" id="contact-number" name="contact-number" class="form-input" placeholder="Enter your contact number" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address">
+          </div>
+
+          <div class="form-group">
+            <label for="barangay" class="form-label">Barangay <span class="required">*</span></label>
+            <input type="text" id="barangay" name="barangay" class="form-input" placeholder="Enter barangay name" required>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Incident Details</h2>
+          
+          <div class="form-group">
+            <label for="date" class="form-label">Date <span class="required">*</span></label>
+            <input type="date" id="date" name="date" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label for="time" class="form-label">Time <span class="required">*</span></label>
+            <input type="time" id="time" name="time" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label for="disaster-category" class="form-label">Disaster Category <span class="required">*</span></label>
+            <select id="disaster-category" name="disaster-category" class="form-select" required>
+              <option value="">Select Category</option>
+              <option value="flood">Flood</option>
+              <option value="fire">Fire</option>
+              <option value="earthquake">Earthquake</option>
+              <option value="typhoon">Typhoon</option>
+              <option value="landslide">Landslide</option>
+              <option value="storm">Storm</option>
+              <option value="drought">Drought</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="location" class="form-label">Location <span class="required">*</span></label>
+            <input type="text" id="location" name="location" class="form-input" placeholder="Pin location or enter address" required>
+          </div>
+
+          <div class="form-group">
+            <label for="areas-affected" class="form-label">Areas Affected</label>
+            <input type="text" id="areas-affected" name="areas-affected" class="form-input" placeholder="e.g., Purok 1, Purok 2, Main Street">
+          </div>
+        </div>
+
+        <div class="page-navigation">
+          <button type="button" class="btn-secondary" onclick="clearForm()">Clear Form</button>
+          <button type="button" class="btn-primary" onclick="nextPage()">Next</button>
+        </div>
+      </div>
+
+      <!-- Page 2: Affected Population -->
+      <div class="form-page" id="page2">
+        <div class="form-section">
+          <h2>Affected Population</h2>
+          
+          <div class="form-group">
+            <label for="affected-individuals" class="form-label">Number of Affected Individuals</label>
+            <input type="number" id="affected-individuals" name="affected-individuals" class="form-input" placeholder="Enter number" min="0">
+          </div>
+
+          <div class="form-group">
+            <label for="affected-families" class="form-label">Number of Affected Families</label>
+            <input type="number" id="affected-families" name="affected-families" class="form-input" placeholder="Enter number" min="0">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group half-width">
+              <label for="minors" class="form-label">Minors</label>
+              <input type="number" id="minors" name="minors" class="form-input" value="0" min="0">
+            </div>
+            <div class="form-group half-width">
+              <label for="seniors" class="form-label">Seniors</label>
+              <input type="number" id="seniors" name="seniors" class="form-input" value="0" min="0">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group half-width">
+              <label for="pregnant" class="form-label">Pregnant</label>
+              <input type="number" id="pregnant" name="pregnant" class="form-input" value="0" min="0">
+            </div>
+            <div class="form-group half-width">
+              <label for="lactating" class="form-label">Lactating</label>
+              <input type="number" id="lactating" name="lactating" class="form-input" value="0" min="0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="injured" class="form-label">Number of Injured</label>
+            <input type="number" id="injured" name="injured" class="form-input" placeholder="Enter number" min="0">
+          </div>
+        </div>
+
+        <div class="page-navigation">
+          <button type="button" class="btn-secondary" onclick="prevPage()">Previous</button>
+          <button type="button" class="btn-primary" onclick="nextPage()">Next</button>
+        </div>
+      </div>
+
+      <!-- Page 3: Damage Assessment -->
+      <div class="form-page" id="page3">
+        <div class="form-section">
+          <h2>Damage Assessment</h2>
+          
+          <div class="form-group">
+            <label for="damage-description" class="form-label">Damage Description</label>
+            <textarea id="damage-description" name="damage-description" class="form-textarea" placeholder="Describe the extent of damage to properties, infrastructure, etc." rows="4"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="evacuation-needed" class="form-label">Evacuation Required</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="evacuation-needed" value="yes">
+                <span class="radio-text">Yes</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="evacuation-needed" value="no">
+                <span class="radio-text">No</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="evacuation-needed" value="partial">
+                <span class="radio-text">Partial</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="evacuation-site" class="form-label">Evacuation Site</label>
+            <input type="text" id="evacuation-site" name="evacuation-site" class="form-input" placeholder="Enter evacuation center name">
+          </div>
+
+          <div class="form-group">
+            <label for="additional-info" class="form-label">Additional Information</label>
+            <textarea id="additional-info" name="additional-info" class="form-textarea" placeholder="Any other relevant information about the incident" rows="4"></textarea>
+          </div>
+        </div>
+
+        <div class="page-navigation">
+          <button type="button" class="btn-secondary" onclick="prevPage()">Previous</button>
+          <button type="submit" class="btn-primary" id="submitBtn">Submit Report</button>
+        </div>
+      </div>
+    </form>
+    
+    <!-- Back Button -->
+    <div class="back-button-container">
+      <button class="back-to-top" onclick="window.location.href='landingPage.html'">
+        <i class="fas fa-arrow-left"></i>
+        Back to Home
+      </button>
+    </div>
+  </div>
+
+  <!-- Popup Modal -->
+  <div id="popupModal" class="popup-modal">
+    <div class="popup-content">
+      <div class="popup-header">
+      </div>
+      <div class="popup-body">
+        <p>Is the provided information correct?</p>
+        <div class="popup-buttons">
+          <button id="confirmYes" class="btn-yes">Yes</button>
+          <button id="confirmNo" class="btn-no">No/Go Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="reportDataManager.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

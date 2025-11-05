@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics - Admin Dashboard</title>
+  <link rel="stylesheet" href="adminSummary.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script src="adminCommon.js"></script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <img src="/assets/seal.png" alt="AdZU Seal" class="nav-logo">
+        <div class="brand-text">
+          <h1>Disaster Report System</h1>
+          <p>Admin Dashboard</p>
+        </div>
+      </div>
+      
+      <div class="nav-menu" id="navMenu">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="adminReports.html" class="nav-link">All Incidents</a>
+        <a href="adminUserApprovals.html" class="nav-link">User Approvals</a>
+        <a href="adminSummary.html" class="nav-link active">Analytics</a>
+      </div>
+    
+      <div class="nav-actions">
+        <div class="user-info" id="userInfo">
+          <i class="fas fa-user-circle"></i>
+          <span id="userName">Admin User</span>
+        </div>
+        <button class="signout-btn" id="signOutBtn" onclick="signOut()">
+          <i class="fas fa-sign-out-alt"></i>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="summary-main">
+    <div class="summary-container">
+      <!-- Summary Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #e8f0fe;">
+            <i class="fas fa-users" style="color: #1976d2;"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Total Families</h3>
+            <p class="stat-number">600</p>
+            <span class="stat-change positive">+12% from last week</span>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #fef3c7;">
+            <i class="fas fa-user" style="color: #f59e0b;"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Total Individuals</h3>
+            <p class="stat-number">0</p>
+            <span class="stat-change neutral">No change</span>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #d1fae5;">
+            <i class="fas fa-home" style="color: #10b981;"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Evacuation Centers</h3>
+            <p class="stat-number">7</p>
+            <span class="stat-change positive">+2 new centers</span>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #fee2e2;">
+            <i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Active Barangays</h3>
+            <p class="stat-number">4</p>
+            <span class="stat-change neutral">Monitoring</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Report Header -->
+      <div class="report-section">
+        <div class="report-header">
+          <div>
+            <h1>ZCDRRMO Situational Report</h1>
+            <p class="subtitle">Comprehensive disaster response and evacuation data</p>
+          </div>
+          <div class="action-buttons">
+            <button class="action-btn print-btn" onclick="window.print()">
+              <i class="fas fa-print"></i>
+              Print
+            </button>
+            <button class="action-btn export-btn" onclick="exportToCSV()">
+              <i class="fas fa-download"></i>
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+    <div class="table-container">
+      <table class="situational-table">
+        <thead>
+          <tr>
+            <th>Names of Barangay</th>
+            <th>Areas/Drive</th>
+            <th>Time of Pre-emptive evacuation started</th>
+            <th>Number of families affected</th>
+            <th>Number of Individuals</th>
+            <th>Number of Minors</th>
+            <th>Number of Seniors</th>
+            <th>Number of Pregnant</th>
+            <th>Number of Lactating Mothers</th>
+            <th>Number of Injured</th>
+            <th>Evacuation Site</th>
+            <th>Damage vital installation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Barangay Tumaga</td>
+            <td>Tumaga Area</td>
+            <td>11:25H, September 13, 2024</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>TBC</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Barangay Manicahan</td>
+            <td>Manicahan Area</td>
+            <td>12:00H, September 13, 2024</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>Guiwan Elementary School</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>TBC</td>
+            <td>TBC</td>
+            <td>TBC</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>TBA</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>TBC</td>
+            <td>TBC</td>
+            <td>TBC</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>Putik Central School</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Barangay San Jose Gusu</td>
+            <td>San Jose Gusu Area</td>
+            <td>15:00H, September 13, 2024</td>
+            <td>300</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>Amor Village Covered Court</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Barangay Tugbungan</td>
+            <td>Tugbungan Area</td>
+            <td>No updates yet</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>No evacuation site</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Barangay Taluksangay</td>
+            <td>Taluksangay Area</td>
+            <td>No updates yet</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>No evacuation site</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>TBC</td>
+            <td>TBC</td>
+            <td>16:30H, September 13, 2024</td>
+            <td>300</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>Sta. Maria Elementary School</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>TBC</td>
+            <td>TBC</td>
+            <td>TBC</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>No evacuation site</td>
+            <td>0</td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>TBC</strong></td>
+            <td><strong>TBC</strong></td>
+            <td><strong>TBC</strong></td>
+            <td><strong>0</strong></td>
+            <td><strong>0</strong></td>
+            <td><strong>0</strong></td>
+            <td><strong>0</strong></td>
+            <td><strong>0</strong></td>
+            <td><strong>0</strong></td>
+            <td><strong>0</strong></td>
+            <td><strong>TBC</strong></td>
+            <td><strong>0</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function exportToCSV() {
+      const table = document.querySelector('.situational-table');
+      const rows = table.querySelectorAll('tr');
+      let csv = [];
+      
+      rows.forEach(row => {
+        const cells = row.querySelectorAll('th, td');
+        const rowData = Array.from(cells).map(cell => {
+          return '"' + cell.textContent.trim().replace(/"/g, '""') + '"';
+        });
+        csv.push(rowData.join(','));
+      });
+      
+      const csvContent = csv.join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      
+      if (link.download !== undefined) {
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', 'zcdrrmo_situational_report.csv');
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    }
+  </script>
+
+</body>
+</html>

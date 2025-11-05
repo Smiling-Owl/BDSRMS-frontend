@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disaster Report System - Ateneo de Zamboanga University</title>
+  <link rel="stylesheet" href="landingPage.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navigation Header -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <img src="AdZU-seal-PNG-768x764.png" alt="AdZU Seal" class="nav-logo">
+      <div class="brand-text">
+        <h1>Disaster Report System</h1>
+        <p>Ateneo de Zamboanga University</p>
+      </div>
+    </div>
+    
+    <div class="nav-menu" id="navMenu">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      </div>
+    
+    <div class="nav-actions">
+      <div class="user-info" id="userInfo">
+        <i class="fas fa-user-circle"></i>
+        <span id="userName">Welcome, User</span>
+      </div>
+      <button class="signout-btn" id="signOutBtn" onclick="signOut()">
+        <i class="fas fa-sign-out-alt"></i>
+        Sign Out
+      </button>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="hero-background">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-title">Community Disaster Reporting</h1>
+      <h2 class="hero-subtitle">Empowering Communities Through Technology</h2>
+      <p class="hero-description">
+        Join us in building a safer community by reporting disasters and incidents in real-time. 
+        Our system connects citizens with emergency responders to ensure rapid response and better coordination.
+      </p>
+      <div class="hero-buttons">
+        <a href="report.html" class="btn btn-primary">
+          <i class="fas fa-plus-circle"></i>
+          Report Incident
+        </a>
+        <a href="userReportHistory.html" class="btn btn-secondary">
+          <i class="fas fa-history"></i>
+          My Reports
+        </a>
+      </div>
+    </div>
+    <div class="about-image">
+      <div class="image-placeholder">
+        
+      </div>
+    
+</section>
+
+
+
+<!-- About Section -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text">
+        <h2>About Our Mission</h2>
+        <p>
+          The Ateneo Center for Environment and Sustainability (ACES) operates under the guidance of the United Nations Framework on Sustainable development, focusing its efforts on advancing sustainable development not only within the university as well as Zamboanga Peninsula. 
+          ACES is structured around four key components that collectively contribute to environmental sustainability and community resilience in the region. 
+          ACES is anchored by four key components namely research, technical services, advocacy, and extension. These four components are in the thrust of bringing about sustainable development in Zamboanga Peninsula
+        </p>
+    
+        <div class="about-values">
+          <div class="value-item">
+            <i class="fas fa-heart"></i>
+            <span>Community Service</span>
+          </div>
+          <div class="value-item">
+            <i class="fas fa-lightbulb"></i>
+            <span>Innovation</span>
+          </div>
+          <div class="value-item">
+            <i class="fas fa-handshake"></i>
+            <span>Collaboration</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+
+
+        
+       
+
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-brand">
+          <img src="AdZU-seal-PNG-768x764.png" alt="AdZU Seal" class="footer-logo">
+          <h3>Disaster Report System</h3>
+          <p>Ateneo de Zamboanga University</p>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="report.html">Report Incident</a></li>
+          <li><a href="userReportHistory.html">My Reports</a></li>
+          </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Emergency Contacts</a></li>
+          <li><a href="#">Disaster Preparedness</a></li>
+          <li><a href="#">Safety Guidelines</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Connect</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 Ateneo de Zamboanga University. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="landingPage.js"></script>
+</body>
+</html>
